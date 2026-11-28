@@ -88,33 +88,240 @@
 
 
 
-struct Point
-{
-	int x;
-	int y;
-};
+//struct Point
+//{
+//	int x;
+//	int y;
+//};
+//
+//struct Unit
+//{
+//	int id;
+//	int hp;
+//	Point position;
+//};
+//
+//void renderUnit(const Unit* a)
+//{
+//	std::cout << "id: " << a->id << " hp: " << a->hp << '\n';
+//	std::cout << "position: " << '(' << a->position.x << ';' << a->position.y << ")\n";
+//}
+//
+//int main()
+//{
+//	Unit a{ 101, 100,{ 12, 45 } };
+//
+//	/*std::cout << "id: " << a.id << " hp: " << a.hp << '\n';
+//	std::cout << "position: " << '(' << a.position.x << ';' << a.position.y << ")\n";*/
+//
+//	renderUnit(&a);
+//
+//	return 0;
+//}
 
-struct Unit
-{
-	int id;
-	int hp;
-	Point position;
-};
 
-void renderUnit(const Unit* a)
+
+
+//struct Point
+//{
+//	int x;
+//	int y;
+//};
+//
+//struct Unit
+//{
+//	int id;
+//	int hp;
+//	Point position;
+//};
+//
+//void render(const Unit* u)
+//{
+//	std::cout << "id: " << u->id << " hp: " << u->hp << '\n';
+//	std::cout << "position: " << '(' << u->position.x << ';' << u->position.y << ")\n";
+//}
+//
+//void move(Unit* u, int diff)
+//{
+//	u->position.x += diff;
+//	u->position.y += diff;
+//}
+//
+//int main()
+//{
+//	Unit* unit = new Unit{ 101, 100,{ 0, 0 } };
+//	render(unit);
+//	move(unit, 12);
+//	render(unit);
+//}
+
+
+
+
+// ================== class ================
+
+//class Point
+//{
+//public:
+//	int x;
+//	int y;
+//};
+//
+//class Unit
+//{
+//public:
+//	int id;
+//	int hp;
+//	Point position;
+//
+//	void render()		// void render (Unit* const this)
+//	{
+//		std::cout << "id: " << this->id << " hp: " << this->hp << '\n';
+//		std::cout << "position: " << '(' << this->position.x << ';' << this->position.y << ")\n";
+//	}
+//
+//	void move(int diff)			// void move (Unit* const this, int diff)
+//	{
+//		this->position.x += diff;
+//		this->position.y += diff;
+//	}
+//};
+//
+//
+//
+//int main()
+//{
+//	//Unit* unit = new Unit{ 101, 100,{ 0, 0 } };
+//	//unit->render();			// render(&unit)
+//	//unit->move(12);			// move(&unit, 12)
+//	//unit->render();
+//
+//	//// render(unit);  // ERROR
+//
+//
+//	Unit unit{ 102, 80,{ 3, 4 } };
+//	unit.move(5);
+//	unit.render();
+//}
+
+
+
+
+//class Student
+//{
+//public:
+//	int id;
+//	std::string name;
+//	int* grades;
+//	int gradesCount;
+//
+//	// ctor (конструктор)
+//	Student(int id, std::string name, int* grades, int gradesCount)
+//	{
+//		this->id = id < 0 ? 0 : id;
+//		this->name = name;
+//		this->grades = grades;
+//		this->gradesCount = gradesCount;
+//	}
+//
+//	void initialize(int id, std::string name, int* grades, int gradesCount)
+//	{
+//		this->id = id < 0 ? 0 : id;
+//		this->name = name;
+//		this->grades = grades;
+//		this->gradesCount = gradesCount;
+//	}
+//};
+//
+//int main()
+//{
+//	/*Student a{ 101, "Vasia", new int[3] {10, 10, 12}, 3 };
+//	Student b{ 102, "Petya", new int[3] {8, 9, 12}, 3 };
+//
+//	Student c;
+//	c.initialize(103, "Kolya", new int[3] {10, 9, 12}, 3);*/
+//
+//
+//	Student b{ 102, "Petya", new int[3] {8, 9, 12}, 3 };
+//	Student c{ 102, "Petya", new int[3] {8, 9, 12}, 3 };
+//
+//
+//	return 0;
+//}
+
+
+
+
+
+//class Point
+//{
+//public:
+//	int x;
+//	int y;
+//
+//	void test()
+//	{
+//		std::cout << this << '\n';
+//	}
+//};
+//
+//int main()
+//{
+//	Point a{ 2, 3 };
+//	std::cout << &a << '\n';
+//	a.test();
+//
+//
+//	return 0;
+//}
+
+
+
+
+class Matrix
 {
-	std::cout << "id: " << a->id << " hp: " << a->hp << '\n';
-	std::cout << "position: " << '(' << a->position.x << ';' << a->position.y << ")\n";
-}
+public:
+	int size;
+	int** arr;
+
+	Matrix(int size = 10)
+	{
+		this->size = size;
+
+		this->arr = new int* [this->size];
+		for (int i{}; i < this->size; ++i)
+			this->arr[i] = new int[this->size];
+	}
+
+	void render()
+	{
+		for (int i{}; i < this->size; ++i)
+		{
+			for (int j{}; j < this->size; ++j)
+			{
+				std::cout << this->arr[i][j] << ' ';
+			}
+			std::cout << '\n';
+		}
+	}
+
+
+};
 
 int main()
 {
-	Unit a{ 101, 100,{ 12, 45 } };
+	Matrix a{ 5 };
+	Matrix b{ 17 };
 
-	/*std::cout << "id: " << a.id << " hp: " << a.hp << '\n';
-	std::cout << "position: " << '(' << a.position.x << ';' << a.position.y << ")\n";*/
-
-	renderUnit(&a);
+	a.render();
+	b.render();
 
 	return 0;
 }
+
+
+
+
+
+
+
