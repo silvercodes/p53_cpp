@@ -278,47 +278,131 @@
 
 
 
-class Matrix
+//class Matrix
+//{
+//public:
+//	int size;
+//	int** arr;
+//
+//	Matrix(int size = 10)
+//	{
+//		this->size = size;
+//
+//		this->arr = new int* [this->size];
+//		for (int i{}; i < this->size; ++i)
+//			this->arr[i] = new int[this->size];
+//	}
+//
+//	void render()
+//	{
+//		for (int i{}; i < this->size; ++i)
+//		{
+//			for (int j{}; j < this->size; ++j)
+//			{
+//				std::cout << this->arr[i][j] << ' ';
+//			}
+//			std::cout << '\n';
+//		}
+//	}
+//
+//
+//};
+//
+//int main()
+//{
+//	Matrix a{ 5 };
+//	Matrix b{ 17 };
+//
+//	a.render();
+//	b.render();
+//
+//	return 0;
+//}
+
+
+
+
+
+
+
+
+//class Box
+//{
+//public:
+//	int count;
+//	int* arr;
+//
+//	Box(int count)
+//	{
+//		this->count = count;
+//		this->arr = new int[this->count] {};
+//	}
+//
+//	void renderCount()			// void renderCOunt(Box* const this)
+//	{
+//		std::cout << "Count = " << this->count << '\n';
+//	}
+//
+//	~Box()
+//	{
+//		if (this->arr != nullptr)
+//			delete[] this->arr;
+//	}
+//};
+//
+//void execute()
+//{
+//	Box a{ 5 };
+//	Box b{ 10 };
+//
+//	a.renderCount();
+//	b.renderCount();
+//}
+//
+//int main()
+//{
+//	execute();
+//
+//	return 0;
+//}
+
+
+
+
+
+
+
+
+
+class Box
 {
 public:
-	int size;
-	int** arr;
+	int count;
+	int* arr;
 
-	Matrix(int size = 10)
+	Box(int count):
+		count{ count },
+		arr { new int[count]{} }
 	{
-		this->size = size;
-
-		this->arr = new int* [this->size];
-		for (int i{}; i < this->size; ++i)
-			this->arr[i] = new int[this->size];
 	}
 
-	void render()
+	void renderCount()			// void renderCOunt(Box* const this)
 	{
-		for (int i{}; i < this->size; ++i)
-		{
-			for (int j{}; j < this->size; ++j)
-			{
-				std::cout << this->arr[i][j] << ' ';
-			}
-			std::cout << '\n';
-		}
+		std::cout << "Count = " << this->count << '\n';
 	}
 
-
+	~Box()
+	{
+		if (this->arr != nullptr)
+			delete[] this->arr;
+	}
 };
 
 int main()
 {
-	Matrix a{ 5 };
-	Matrix b{ 17 };
+	Box a{ 10 };
 
-	a.render();
-	b.render();
-
-	return 0;
 }
-
 
 
 
