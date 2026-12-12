@@ -374,35 +374,89 @@
 
 
 
-class Box
+//class Box
+//{
+//public:
+//	int count;
+//	int* arr;
+//
+//	Box(int count):
+//		count{ count },
+//		arr { new int[count]{} }
+//	{
+//	}
+//
+//	void renderCount()			// void renderCOunt(Box* const this)
+//	{
+//		std::cout << "Count = " << this->count << '\n';
+//	}
+//
+//	~Box()
+//	{
+//		if (this->arr != nullptr)
+//			delete[] this->arr;
+//	}
+//};
+//
+//int main()
+//{
+//	Box a{ 10 };
+//
+//}
+
+
+
+
+
+
+
+// Модификаторы доступа
+
+class Point
 {
+	int x;
+	int y;
+};
+
+class Unit
+{
+private:
+	std::string name;
+	Point position;
+	int hp;
+
+	Point calculate(int degree, int length)
+	{
+
+	}
+
+	//Unit()
+	//{
+
+	//}
 public:
-	int count;
-	int* arr;
-
-	Box(int count):
-		count{ count },
-		arr { new int[count]{} }
+	void move(int degree, int length)
 	{
+		this->position = this->calculate(degree, length);
 	}
-
-	void renderCount()			// void renderCOunt(Box* const this)
+	int getHp()
 	{
-		std::cout << "Count = " << this->count << '\n';
+		return this->hp;
 	}
-
-	~Box()
+	void setHp(int hp)
 	{
-		if (this->arr != nullptr)
-			delete[] this->arr;
+		this->hp = hp < 0 ? 0 : hp;
 	}
 };
 
 int main()
 {
-	Box a{ 10 };
-
+	Unit a;
+	a.move(45, 10);
+	std::cout << a.getHp();
+	a.setHp(100);
 }
+
 
 
 
