@@ -133,77 +133,203 @@
 // 4. Часть (член класса, поле) ПОНЯТИЯ НЕ ИМЕЕТ о существовании целого (можно нарушать при необходимости)
 
 
-class Engine
-{
-private:
-	int power;
+//class Engine
+//{
+//private:
+//	int power;
+//
+//public:
+//	Engine(int power):
+//		power{power}
+//	{ }
+//
+//	void render()
+//	{
+//		std::cout << "power = " << this->power;
+//	}
+//};
+//
+//class Car
+//{
+//private:
+//	std::string title;
+//	Engine* engine;
+//
+//public:
+//	Car(const std::string& title):
+//		title{ title },
+//		engine{ nullptr }
+//	{ }
+//
+//	void setEngine(Engine* engine)
+//	{
+//		this->engine = engine;
+//	}
+//
+//	void popEngine()
+//	{
+//		this->engine = nullptr;
+//	}
+//
+//	void move()
+//	{
+//		if (this->engine != nullptr)
+//		{
+//			std::cout << "broom-broom: ";
+//			this->engine->render();
+//			std::cout << "\n\n";
+//		}
+//		else
+//		{
+//			std::cout << "ERROR: no engine...\n";
+//		}
+//	}
+//};
+//
+//
+//int main()
+//{
+//	Car car{ "bmw" };
+//	// car.move();			// ERROR
+//
+//	Engine a{ 500 };
+//	Engine b{ 700 };
+//
+//	car.setEngine(&a);
+//	car.move();
+//
+//	car.setEngine(&b);
+//	car.move();
+//
+//}
 
-public:
-	Engine(int power):
-		power{power}
-	{ }
-
-	void render()
-	{
-		std::cout << "power = " << this->power;
-	}
-};
-
-class Car
-{
-private:
-	std::string title;
-	Engine* engine;
-
-public:
-	Car(const std::string& title):
-		title{ title },
-		engine{ nullptr }
-	{ }
-
-	void setEngine(Engine* engine)
-	{
-		this->engine = engine;
-	}
-
-	void popEngine()
-	{
-		this->engine = nullptr;
-	}
-
-	void move()
-	{
-		if (this->engine != nullptr)
-		{
-			std::cout << "broom-broom: ";
-			this->engine->render();
-			std::cout << "\n\n";
-		}
-		else
-		{
-			std::cout << "ERROR: no engine...\n";
-		}
-	}
-};
-
-int main()
-{
-	Car car{ "bmw" };
-	// car.move();			// ERROR
-
-	Engine a{ 500 };
-	Engine b{ 700 };
-
-	car.setEngine(&a);
-	car.move();
-
-	car.setEngine(&b);
-	car.move();
 
 
 
-}
+// Ассоциация (использует, связан с..., ассоциируется с...)
+// 1. Первый объект не связан со вторым изначально (так может оставаться и в дальнейшем)
+// 2. Первый люъект в один момент времени может быть связан с одним или несколькими объектами второго типа
+// 3. Первый объект не управляет жизнью второго объекта (и наоборот)
+// 4. Первый объект может знать о существованиии второго (и наоборот)
 
+// ?????
+
+//class Teacher;
+//class Group;
+//
+//class Group
+//{
+//private:
+//	std::string title;
+//	Teacher* teacher;
+//
+//public:
+//	Group(const std::string& title):
+//		title{title},
+//		teacher{nullptr}
+//	{ }
+//
+//	std::string getTitle()
+//	{
+//		return this->title;
+//	}
+//
+//	void setTeacher(Teacher* teacher)
+//	{
+//		this->teacher = teacher;
+//		teacher->setGroup(this);
+//	}
+//};
+//
+//class Teacher
+//{
+//private:
+//	std::string name;
+//	Group* group;
+//
+//public:
+//	Teacher(const std::string& name):
+//		name {name},
+//		group {nullptr}
+//	{ }
+//
+//	void setGroup(Group* group)
+//	{
+//		this->group = group;
+//		group->setTeacher(this);
+//	}
+//};
+//
+//int main()
+//{
+//	Group g1{ "g1" };
+//	Group g2{ "g2" };
+//	Group g3{ "g3" };
+//
+//	Teacher t1{ "t1" };
+//	Teacher t2{ "t2" };
+//	Teacher t3{ "t3" };
+//
+//	t3.setGroup(&g2);
+//	// g2.setTeacher(&t3);
+//	//
+//	//
+//	t3.setGroup(&g1);
+//
+//}
+
+
+
+// ------- рефлексивная связь
+
+//class Category
+//{
+//private:
+//	std::string title;
+//	Category* parent;
+//
+//public:
+//	Category(const std::string& title):
+//		title{title}
+//	{ }
+//
+//	void setParent(Category* parent)
+//	{
+//		this->parent = parent;
+//	}
+//};
+//
+//int main()
+//{
+//	Category a{ "PC" };
+//
+//	Category b{ "Laptops" };
+//	Category c{ "Monoblocks" };
+//
+//	b.setParent(&a);
+//	c.setParent(&a);
+//
+//
+//}
+
+
+
+
+// ---- Зависимость
+//
+//class Tree;
+//
+//class NPC;
+//
+//class Stone;
+//
+//class MapGenerator
+//{
+//public:
+//	Tree generateTree();
+//
+//	void setStoneToMap(Stone* stone);
+//};
 
 
 

@@ -5,4 +5,5 @@
   </Configurations>
   <Project Path="01_intro/01_intro.vcxproj" Id="377eec64-1000-4fcc-8c25-d5efacc11754" />
   <Project Path="02_relations/02_relations.vcxproj" Id="8545b7df-15c4-42f4-9b3f-e70a1494082c" />
+  <Project Path="03_inheritance/03_inheritance.vcxproj" Id="5973a20b-66cc-4d23-85da-71ba62eabcbb" />
 </Solution>
